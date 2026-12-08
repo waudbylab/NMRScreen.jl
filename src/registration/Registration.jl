@@ -28,17 +28,19 @@ include("screeningpeaks.jl")
 
 
 """
-    registration(config, library, cocktails)
+    registration(config, library, cocktails; saved=nothing)
 
-Start the registration analysis interface.
+Start the registration analysis interface. If `saved` is an output folder, peak positions
+and active peaks are restored from its `results.csv`.
 
 # Returns
 - `cocktails`: Updated cocktails data structure
 - `state`: Updated state data structure (for returning to the GUI)
 """
-function registration(config, library, cocktails)
+function registration(config, library, cocktails; saved=nothing)
     # 1. prepare registration cocktails
     regcocktails = prepcocktails(cocktails)
+    isnothing(saved) || restorepeaks!(regcocktails, joinpath(saved, "results.csv"))
 
     # 2. initialise state for GUI
     state = initialisestate(config, library, regcocktails)

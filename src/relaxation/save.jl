@@ -4,6 +4,8 @@ Functions for saving NMR screening data
 
 function write_results(state)
     od = state["config"].output_directory
+    # read the inputs first: after reloading, they are inside the folder moved below
+    inputs = read_inputs(state["config"])
     if isdir(od)
         backup_od = od * "_previous"
         if isdir(backup_od)
@@ -12,6 +14,10 @@ function write_results(state)
         mv(od, backup_od)
     end
     mkdir(od)
+
+    for (filename, contents) in inputs
+        write(joinpath(od, filename), contents)
+    end
 
     # bgcolor = state["fig"].scene.backgroundcolor[]
     # state["fig"].scene.backgroundcolor[] = RGBf(1,.85,.85)
@@ -24,6 +30,40 @@ function write_results(state)
     @info "Finished save"
 
     # state["fig"].scene.backgroundcolor[] = bgcolor
+end
+
+"""
+    read_inputs(config)
+
+Contents of the experiment and library files to save alongside the results, so that the
+output folder can be reloaded with `screen`. Returns pairs of filename and contents.
+"""
+function read_inputs(config)
+    od = config.output_directory
+
+    library = TOML.parsefile(config.library_filename)
+    librarydir = dirname(config.library_filename)
+    cocktails = read(joinpath(librarydir, library["cocktails"]), String)
+    fragments = read(joinpath(librarydir, library["fragments"]), String)
+    library["cocktails"] = "cocktails.csv"
+    library["fragments"] = "fragments.csv"
+
+    # spectra are not copied: point to them relative to the output folder
+    experiment = copy(config.toml)
+    experiment["files"] = Dict(
+        "fragment_library" => "library.toml",
+        "reference_directory" => relpath(abspath(config.reference_directory), od),
+        "experiment_directory" => relpath(abspath(config.experiment_directory), od),
+        "output_directory" => joinpath("..", basename(od)),
+    )
+
+    toml(table) = sprint(io -> TOML.print(io, table; sorted=true))
+    return [
+        "experiment.toml" => toml(experiment),
+        "library.toml" => toml(library),
+        "cocktails.csv" => cocktails,
+        "fragments.csv" => fragments,
+    ]
 end
 
 """

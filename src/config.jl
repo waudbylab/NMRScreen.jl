@@ -44,6 +44,10 @@ function parseconfig(filename)
 
     # get location of config file and use it as working directory
     wd = dirname(filename)
+
+    # normalise, because a saved experiment.toml refers to its own folder as "../name"
+    output_directory = abspath(joinpath(wd, files["output_directory"]))
+    isempty(basename(output_directory)) && (output_directory = dirname(output_directory))
     
     exptconfig = ExperimentConfig(
         setup["name"],
@@ -58,8 +62,9 @@ function parseconfig(filename)
         joinpath(wd, files["fragment_library"]),
         joinpath(wd, files["reference_directory"]),
         joinpath(wd, files["experiment_directory"]),
-        joinpath(wd, files["output_directory"]),
-        cocktails
+        output_directory,
+        cocktails,
+        config
     )
 
     return exptconfig
