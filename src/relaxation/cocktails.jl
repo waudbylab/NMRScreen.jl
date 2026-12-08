@@ -48,6 +48,7 @@ function get_embeddings(cocktails)
         push!(fingerprint_parsed, DeltaR2_factor)
         push!(fingerprint_matrix, fingerprint_parsed)
     end
-    fingerprint_matrix = hcat(fingerprint_matrix...)
-    return umap(fingerprint_matrix, 2; n_neighbors=20, min_dist=0.1, metric=Jaccard())
+    fingerprint_matrix = Float64.(hcat(fingerprint_matrix...))
+    result = UMAP.fit(fingerprint_matrix, 2; n_neighbors=20, min_dist=0.1, metric=Jaccard())
+    return stack(result.embedding)    # 2 x n_peaks
 end
