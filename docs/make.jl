@@ -11,6 +11,16 @@ makedocs(
     modules=[NMRScreen],
     pages=[
         "Home" => "index.md",
+        "Getting started" => [
+            "installation.md",
+            "quickstart.md",
+        ],
+        "User guide" => [
+            "input-files.md",
+            "alignment.md",
+            "analysis.md",
+            "saving.md",
+        ],
     ],
     authors="Chris Waudby",
     format=Documenter.HTML(; canonical="https://waudbylab.org/NMRScreen.jl/stable/"),
