@@ -8,6 +8,7 @@ using LinearAlgebra
 using LsqFit
 using Measurements
 using MolecularGraph
+using NMRExampleData: example
 using NMRTools
 using Peaks
 using RDKitMinimalLib
@@ -17,6 +18,7 @@ using UMAP
 
 export screen
 export smilestoimage
+export example
 
 # Include other source files
 include("types.jl")
@@ -44,8 +46,9 @@ Entry point for the NMR fragment screening analysis application.
 
 # Example
 ```julia
-screen("experiment.toml")   # new analysis
-screen("out")               # reload a saved analysis
+screen("experiment.toml")      # new analysis
+screen("out")                  # reload a saved analysis
+screen(example("screen_bsa"))  # try it on example data
 ```
 """
 function screen(path::String)

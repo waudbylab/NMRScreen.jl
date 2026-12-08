@@ -27,6 +27,20 @@ using NMRScreen
 screen("experiment.toml")
 ```
 
+## Try it with Example Data
+
+An example 19F fragment screen against BSA is available from
+[NMRExampleData.jl](https://waudbylab.org/NMRExampleData.jl/stable/):
+
+```julia
+using NMRScreen
+screen(example("screen_bsa"))
+```
+
+`example` downloads the data the first time you use it, and returns the path to the screen's
+`experiment.toml`. **Save** writes the results to an `out` folder next to that file, inside Julia's
+download of the dataset; `dirname(example("screen_bsa"))` shows where this is.
+
 ## Overview
 
 NMRScreen.jl provides a streamlined workflow for processing and analysing NMR fragment screening data. The analysis proceeds in two stages:
@@ -81,7 +95,7 @@ If you're new to Julia, follow these steps to get started:
 
 ## Input File Structure
 
-The experiment is configured through a hierarchy of files that define your screening setup, fragment library, and experimental parameters. Below is a detailed explanation of each required file:
+The experiment is configured through a hierarchy of files that define your screening setup, fragment library, and experimental parameters. Below is a detailed explanation of each required file (the `screen_bsa` example dataset contains a complete set):
 
 ### 1. Experiment Configuration (experiment.toml)
 
