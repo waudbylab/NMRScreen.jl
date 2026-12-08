@@ -19,7 +19,7 @@ jobs:
       - name: Install python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.8'
+          python-version: '3.x'
       - name: Install binary dependencies
         run: sudo apt-get update && sudo apt-get install -y xorg-dev mesa-utils xvfb libgl1 freeglut3-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev
       - uses: julia-actions/setup-julia@latest
