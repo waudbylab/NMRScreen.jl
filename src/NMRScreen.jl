@@ -34,25 +34,29 @@ using .Relaxation
 
 
 """
-    screen()
+    screen(path)
 
 Entry point for the NMR fragment screening analysis application.
 
 # Arguments
-- `experiment_toml`: Path to the experiment configuration TOML file
+- `path`: Path to the experiment configuration TOML file, or to a saved output folder
+  to reload its peak positions and active peaks
 
 # Example
 ```julia
-screen("experiment.toml")
+screen("experiment.toml")   # new analysis
+screen("out")               # reload a saved analysis
 ```
 """
-function screen(experiment_toml::String)
+function screen(path::String)
+    saved = isdir(path) ? path : nothing
+    experiment_toml = isnothing(saved) ? path : joinpath(saved, "experiment.toml")
     GLMakie.activate!(;float=true, focus_on_show=true, title="NMRScreen.jl")
     config = parseconfig(experiment_toml)           # Load configuration
     library = parselibrary(config)                  # Load library definitions (fragments + cocktails)
     cocktails = loadcocktails(config, library)      # Load cocktail experimental data
 
-    cocktails, regstate = registration(config, library, cocktails)    # Start the registration analysis GUI
+    cocktails, regstate = registration(config, library, cocktails; saved)    # Start the registration analysis GUI
 
     while true
         finished = relaxation(config, library, cocktails)       # Start the relaxation analysis GUI
@@ -68,7 +72,7 @@ function (@main)(args)
     try
         # Check for command line arguments
         if length(args) != 1
-            println("Usage: nmrscreen <experiment_toml>")
+            println("Usage: nmrscreen <experiment_toml | saved_output_folder>")
             return 1
         end
         

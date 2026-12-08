@@ -29,6 +29,27 @@ function prepcocktails(cocktails)
 end
 
 
+"""
+    restorepeaks!(regcocktails, results_filename)
+
+Apply a saved `results.csv` over the automatic registration. Peaks listed in the file take
+their saved positions and are active; all other peaks are inactive.
+"""
+function restorepeaks!(regcocktails, results_filename)
+    # columns: cocktail_id (1), peak_id (3), reference_shift (8), bound_shift (9)
+    saved = Dict((row[1], row[3]) => (parse(Float64, row[8]), parse(Float64, row[9]))
+                 for row in NMRScreen.parsecsv(results_filename))
+
+    for cocktail in regcocktails, (i, peak_id) in enumerate(cocktail.peak_ids)
+        key = (cocktail.id, peak_id)
+        cocktail.good[][i] = haskey(saved, key)
+        if haskey(saved, key)
+            cocktail.ref_shifts[][i], cocktail.bound_shifts[][i] = saved[key]
+        end
+    end
+end
+
+
 function process_peaks(ids, xlibrary, xref, xbound)
     n = length(ids)
     @assert length(xlibrary) == n "xlibrary must match length of ids"

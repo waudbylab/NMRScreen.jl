@@ -205,6 +205,23 @@ Keyboard shortcuts:
 - Control-click: Reset zoom of spectrum / chemical space map
 - Right-drag: Pan spectrum / chemical space map
 
+## Saving and Reloading
+
+**Save** in the analysis window writes the results to the output directory, along with copies of
+`experiment.toml` and the library files. To reload a saved analysis without aligning the peaks
+again, pass that folder to `screen`:
+
+```julia
+screen("out")
+```
+
+The registration window opens with the saved peak positions and active peaks. Click **Proceed**
+to return to the analysis.
+
+The spectra are not copied into the output folder, so keep them in the same place relative to it.
+Folders saved by earlier versions of NMRScreen.jl do not contain `experiment.toml` and cannot be
+reloaded directly.
+
 ## Output Files
 
 Results are saved in the specified output directory:

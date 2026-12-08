@@ -34,6 +34,7 @@ struct ExperimentConfig
     experiment_directory
     output_directory
     cocktails
+    toml    # parsed experiment.toml, for writing a copy with the results
 end
 
 
