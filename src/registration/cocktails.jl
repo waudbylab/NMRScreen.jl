@@ -17,8 +17,8 @@ function prepcocktails(cocktails)
         # @info "Offsets: $xoff1, $xoff2"
         xref .-= xoff1
         xbound .-= xoff2
-        newrefspec = add_offset(cocktail.refspec, F1Dim, -xoff1)
-        newboundspec = add_offset(cocktail.boundspec, F1Dim, -xoff2)
+        newrefspec = shiftdim(cocktail.refspec, F1Dim, -xoff1)
+        newboundspec = shiftdim(cocktail.boundspec, F1Dim, -xoff2)
 
         RegistrationCocktail(cocktail.id, cocktail.name, fragment_ids, smiles,
             newrefspec, newboundspec,
